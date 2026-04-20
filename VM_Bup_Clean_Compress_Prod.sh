@@ -54,7 +54,7 @@ for VM in $(virsh list --all --name); do
     # =========================================================
     BACKUP="$GOLDEN_DIR/GOLDEN_${VM}.qcow2"
     echo "Backing up $DISK to $BACKUP"
-    cp -f $DISK $BACKUP
+    rsync -ah --progress $DISK $BACKUP
     echo "Backup complete: $BACKUP"
     echo ""
     # =========================================================
