@@ -7,6 +7,14 @@ export LIBVIRT_DEFAULT_URI="qemu:///system"
 GOLDEN_DIR="INSERT_PATH_HERE_FOR_GOLDEN_BACKUPS"
 mkdir -p "$GOLDEN_DIR"
 
+echo "=================================="
+echo "VirtManager VM Disk Cleaner and Optimizer"
+echo "=================================="
+echo ""
+echo "!!!NOTICE!!! If a snapshot clean up creates an error, the compression and compacting will more than likely clean it up."
+echo "!!!NOTICE!!! Just ignore any errors here and continue with the process."
+echo "!!!NOTICE!!! If you want to remove the snapshots manually you can do so with the following command: virsh snapshot-delete <VM_NAME> --snapshotname <SNAPSHOT_NAME>"
+echo ""
 for VM in $(virsh list --all --name); do
     [[ -z "$VM" ]] && continue
 
@@ -42,10 +50,6 @@ for VM in $(virsh list --all --name); do
         rm -f "$SNAPSHOT_DIR"/*.xml 2>/dev/null || true
         rmdir "$SNAPSHOT_DIR" 2>/dev/null || true
     fi
-    echo ""
-    echo "!!!NOTICE!!! If a snapshot clean up creates an error, the compression and compacting will more than likely clean it up."
-    echo "!!!NOTICE!!! Just ignore any errors here and continue with the process."
-    echo "!!!NOTICE!!! If you want to remove the snapshots manually you can do so with the following command: virsh snapshot-delete <VM_NAME> --snapshotname <SNAPSHOT_NAME>"
     echo ""
     echo "Snapshot cleanup complete for $VM"
     echo ""
